@@ -6,4 +6,9 @@ cd "$(dirname "$0")"
 install -m 700 pull.sh /opt/lekcija/pull.sh.novo && mv -f /opt/lekcija/pull.sh.novo /opt/lekcija/pull.sh
 python3 predmeti.py /opt/lekcija
 bash caddy-cache.sh
+python3 instruktor.py
+bash admin.sh
+install -m 700 javi.py /opt/lekcija/javi.py
+echo "*/10 * * * * root /opt/lekcija/javi.py >> /var/log/lekcija-javi.log 2>&1" > /etc/cron.d/lekcija-javi
+python3 /opt/lekcija/javi.py
 python3 verzija.py
