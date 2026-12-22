@@ -34,7 +34,7 @@ if 'applyQuery' not in s:
     s=sub(r"drawList\(\);(\s*)\$\('#q'\)\.oninput",lambda m:"drawList();"+m.group(1)+"view.querySelector('.chips [aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' });"+m.group(1)+"$('#q').oninput",s,'app 3')
     out[p]=s
 p=B+'/app/sw.js'; s=rd(p)
-if 'lekcija-v3' not in s: out[p]=sub(r'lekcija-v\d+','lekcija-v3',s,'sw')
+if 'lekcija-v2' in s: out[p]=sub(r'lekcija-v\d+','lekcija-v3',s,'sw')
 # upisi tek kad su sve izmjene uspjele
 for p,s in out.items():
     if not os.path.exists(p+'.prije'): shutil.copy2(p,p+'.prije')
