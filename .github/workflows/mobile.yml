@@ -1,6 +1,6 @@
 name: Mobilna aplikacija
 on:
-  push: { branches: [main], paths: ['mobile/**', '.github/workflows/mobile.yml'] }
+  push: { branches: [main], paths: ['mobile/**', 'app/**', '.github/workflows/mobile.yml'] }
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: mobile, cancel-in-progress: true }

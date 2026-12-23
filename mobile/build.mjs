@@ -1,9 +1,10 @@
 // Uzme aplikaciju s app.lekcija.ba i zapakira je tako da sve sto treba bude u mobilnoj aplikaciji.
-import { mkdir, writeFile, rm } from 'node:fs/promises';
+import { mkdir, writeFile, rm, readFile } from 'node:fs/promises';
 import * as esbuild from 'esbuild';
 import sharp from 'sharp';
 const BASE = 'https://app.lekcija.ba/';
-const get = async (p, bin) => { const r = await fetch(BASE + p + '?m=' + Date.now()); if (!r.ok) throw new Error(p + ' ' + r.status); return bin ? Buffer.from(await r.arrayBuffer()) : r.text(); };
+// Datoteke koje su u spremistu imaju prednost: server ih preuzme tek za par minuta.
+const get = async (p, bin) => { if (p) try { return await readFile('../app/' + p, bin ? undefined : 'utf8'); } catch { /* samo na serveru */ } const r = await fetch(BASE + p + '?m=' + Date.now()); if (!r.ok) throw new Error(p + ' ' + r.status); return bin ? Buffer.from(await r.arrayBuffer()) : r.text(); };
 await rm('www', { recursive: true, force: true }); await rm('src', { recursive: true, force: true });
 for (const d of ['www/css', 'src', 'assets']) await mkdir(d, { recursive: true });
 
