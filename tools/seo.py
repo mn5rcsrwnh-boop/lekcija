@@ -72,7 +72,7 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.12;margin:0;text-wrap:balance}h1{f
 details{margin-bottom:10px}summary{font-weight:700;cursor:pointer}details p{margin:10px 0 0}.box{background:#161A23;color:#fff;border-radius:28px;padding:32px;margin:0 0 48px}.box a:not(.b){color:#FF8F73}.box .b{background:#F0532D;color:#161A23}.box p{margin:12px 0 20px}
 .l{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 48px}.l a{min-height:44px;display:inline-grid;place-items:center;padding:0 18px;border:1.5px solid #161A23;border-radius:999px;color:#161A23;font-weight:700;text-decoration:none}
 nav.p{font-size:15px;margin:8px 0}footer{padding:0 0 40px;font-size:15px;color:#5A5F6B}:focus-visible{outline:3px solid #3550E8;outline-offset:2px}'''
-def page(slug,title,desc,h1,intro,cta,href,mid,crumb):
+def page(slug,title,desc,h1,intro,cta,href,mid,crumb,kraj=True):
     url=U+slug+'/'
     ld={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Lekcija','item':U},{'@type':'ListItem','position':2,'name':crumb,'item':url}]}
     links=''.join('<a href="/%s/">%s</a>'%(k,e(v[0])) for k,v in P.items() if k!=slug)
@@ -87,7 +87,7 @@ def page(slug,title,desc,h1,intro,cta,href,mid,crumb):
 <header><div class="w"><a class="logo" href="/" aria-label="Lekcija, početna">lekcija<i>.</i></a><a class="b" href="{APP}">Pronađi</a></div></header>
 <main class="w"><nav class="p" aria-label="Putanja"><a href="/">Početna</a> / {e(crumb)}</nav>
 <section class="hero"><h1>{e(h1)}</h1><p>{e(intro)}</p><a class="b" href="{href}">{e(cta)}</a></section>
-{mid}<h2>Ostali predmeti</h2><div class="l">{links}</div></main>
+{mid}{'<h2>Ostali predmeti</h2><div class="l">'+links+'</div>' if kraj else ''}</main>
 <footer><div class="w">© 2026 Lekcija · <a href="{APP}uvjeti">Uvjeti korištenja</a> · <a href="{APP}privatnost">Privatnost</a> · <a href="mailto:podrska@lekcija.ba">podrska@lekcija.ba</a></div></footer></body></html>
 ''')
 cards=lambda l:'<div class="g">'+''.join('<div><h3>%s</h3><p>%s</p></div>'%(e(a),e(b)) for a,b in l)+'</div>'
@@ -103,6 +103,11 @@ page('za-instruktore','Postani instruktor – drži instrukcije uživo ili onlin
        ('Kako odrediti cijenu?','Sam je biraš. Za orijentaciju: 15 do 30 KM uživo i 12 do 25 KM online za 45 minuta.'),
        ('Moram li biti profesor?','Ne. Studenti su dobrodošli ako dobro znaju predmet. U profilu iskreno napiši obrazovanje i iskustvo.'),
        ('Što je s porezom?','Prihod od instrukcija može biti oporeziv. Kako ga prijaviti ovisi o tome gdje živiš, pa pitaj poreznu upravu ili knjigovođu.')]),'Za instruktore')
+# Google Play trazi javnu stranicu za brisanje racuna.
+page('brisanje-racuna','Brisanje računa | Lekcija','Kako obrisati račun i podatke u aplikaciji Lekcija, u aplikaciji ili emailom.','Brisanje računa u aplikaciji Lekcija',
+ 'Račun možeš obrisati sam, odmah. Ako više nemaš aplikaciju, pošalji nam email.','Pošalji zahtjev emailom','mailto:podrska@lekcija.ba?subject=Brisanje%20ra%C4%8Duna%20Lekcija',
+ '<h2>Kako</h2>'+cards([('U aplikaciji ili na webu','Prijavi se, otvori Račun, pa Obriši račun. Za potvrdu upiši OBRIŠI. Račun se briše odmah.'),('Emailom','Piši na podrska@lekcija.ba s adrese kojom se prijavljuješ i navedi da želiš obrisati račun. Tako znamo da je račun tvoj.')])
+ +'<h2>Što se briše</h2>'+cards([('Odmah','Email i ime, instruktorski profil, termini, napomene uz sat i recenzije.'),('Nakon najviše 7 dana','Podaci u sigurnosnim kopijama. Nakon toga ništa od navedenog više ne čuvamo.')]),'Brisanje računa',False)
 open('site/robots.txt','w').write('User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n'%U)
 open('site/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>%s</loc><lastmod>%s</lastmod></url>\n'%(U+x,D) for x in ['']+[k+'/' for k in P]+['za-instruktore/'])+'</urlset>\n')
 print('SEO',len(P)+1,'stranica')
