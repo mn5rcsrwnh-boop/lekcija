@@ -47,6 +47,12 @@ if K:
         sql("update public.app_settings set video_domain=%s, video_poruka=null"%lit(dom)); print('daily spojen',dom)
     else: sql("update public.app_settings set video_poruka=%s"%lit(por[:300])); print(por)
     sql("delete from public.tajne where k='daily'")
+def stanje():
+    # Javno, bez kljuca i bez podataka o satovima: sluzi samo za provjeru radi li veza.
+    x=q("select video_domain d, video_poruka p, video_limit l, video_minuta(now()) m from public.app_settings")[0]
+    t='video %s: %s%s, %s/%s min'%(datetime.datetime.now(datetime.timezone.utc).strftime('%FT%TZ'),'spojeno '+x['d'] if x['d'] else 'nije spojeno',' ('+x['p']+')' if x['p'] else '',x['m'],x['l'])
+    if os.path.isdir(B+'app'): open(B+'app/stanje-video.txt','w').write(t+'\n'); os.chmod(B+'app/stanje-video.txt',0o644)
+stanje()
 if not os.path.exists(B+'daily.env'): sys.exit()
 key=open(B+'daily.env').read().strip().split('=',1)[1]; now=time.time()
 
