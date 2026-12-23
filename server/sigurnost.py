@@ -1,7 +1,7 @@
 # Ukljuci js/sigurnost.js u aplikaciju. Sve ili nista; smije se pokretati vise puta.
 import re,os,shutil,sys
 A=(sys.argv[1] if len(sys.argv)>1 else '/opt/lekcija')+'/app/'
-V='1'
+V='2'
 s=o=open(A+'js/app.js',encoding='utf-8').read()
 def r(old,new,ime):
     global s
@@ -34,6 +34,12 @@ if 'admin_stats' not in s:
     <p class="sb">Imena i emailovi učenika ovdje se namjerno ne prikazuju.</p>
     <div id="reports"></div>''','brojke 3')
     r("obavijesti o terminima i sprječavanje zlouporabe.</p>","obavijesti o terminima i sprječavanje zlouporabe.</p>\n<p>Ime učenika vidi samo instruktor kod kojeg je rezervirao sat. U administraciji platforme prikazujemo samo ukupan broj učenika, bez imena i emailova. Iznimka je prijava zlouporabe, koja sadrži ime prijavljene osobe. Samoj bazi pristupamo samo radi održavanja, sigurnosti ili zakonske obveze.</p>",'privatnost')
+if 'adminVideo' not in s:
+    r("S.adminReports($('#reports'));","S.adminReports($('#reports')); S.adminVideo($('#video'));",'video 1')
+    r('<div id="reports"></div>','<div id="reports"></div>\n    <div id="video"></div>','video 2')
+    r("Uđi u online učionicu</a>` : ''}","Uđi u online učionicu</a>${S.roomHint(b)}` : ''}",'video 3')
+    r("Uđi u učionicu</a>` : ''}","Uđi u učionicu</a>${S.roomHint(b)}` : ''}",'video 4')
+    r("Emailovi za prijavu šalju se preko pružatelja usluge e-pošte.</p>","Emailovi za prijavu šalju se preko pružatelja usluge e-pošte. Online sat odvija se preko vanjske usluge za video pozive. Lekcija satove ne snima.</p>",'video 5')
 s=re.sub(r"\./sigurnost\.js\?v=\w+","./sigurnost.js?v="+V,s)
 w=x=open(A+'sw.js',encoding='utf-8').read()
 if 'js/sigurnost.js' not in w:

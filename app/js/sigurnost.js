@@ -102,6 +102,25 @@ export function createSafety({ sb, q, esc, toast, me, view, needLogin, refresh }
       };
     },
 
+    roomHint: b => /\.daily\.co\//.test(b.room_url || '') && Date.parse(b.starts_at) - 6e5 > Date.now() ? '<span class="sb" style="flex-basis:100%">Učionica se otvara 10 minuta prije sata.</span>' : '',
+
+    async adminVideo(box) {
+      const v = await q(sb.rpc('admin_video'));
+      const pct = Math.min(100, Math.round(v.minuta / v.limit * 100));
+      box.innerHTML = `<h2 class="sec">Video za online satove</h2>
+        <div class="kv"><span>Daily</span><b>${v.ceka ? 'Provjeravam ključ…' : v.domena ? 'Spojeno: ' + esc(v.domena) + '.daily.co' : 'Nije spojeno'}</b></div>
+        ${v.domena ? `<div class="kv"><span>Ovaj mjesec</span><b>${v.minuta} od ${v.limit} min (${pct}%)</b></div><p class="sb">${v.satova} online satova. Sat koji još nije završio računa se kao 140 minuta, a nakon njega upiše se stvarna potrošnja. Na granici se novi online satovi zaustavljaju, pa nema naplate bez tebe.</p>` : ''}
+        ${v.poruka ? `<p class="err" role="alert">${esc(v.poruka)}</p>` : ''}
+        ${v.domena || v.ceka ? '' : `<form><label class="lab">Daily API ključ<input class="inp" name="k" type="password" autocomplete="off" required></label><p class="err" role="alert"></p><button class="go">Spoji Daily</button></form><p class="sb">Ključ ide izravno na server i ovdje se više ne prikazuje.</p>`}`;
+      if (v.ceka) setTimeout(() => box.isConnected && this.adminVideo(box), 8000);
+      const f = box.querySelector('form');
+      if (f) f.onsubmit = async e => {
+        e.preventDefault();
+        const b = f.querySelector('.go'); b.disabled = true;
+        try { await run(sb.rpc('admin_video_key', { p: f.k.value })); this.adminVideo(box); } catch (err) { b.disabled = false; f.querySelector('.err').textContent = err.message; }
+      };
+    },
+
     /* ---------- kod iz maila ---------- */
     codePage(email) {
       view.innerHTML = `<h1 class="hello">Upiši kod</h1><p class="sb">Poslali smo ga na <b>${esc(email)}</b>. Ako ne stigne za minutu, provjeri neželjenu poštu.</p>

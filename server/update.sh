@@ -13,6 +13,10 @@ echo "*/10 * * * * root /opt/lekcija/javi.py >> /var/log/lekcija-javi.log 2>&1" 
 python3 /opt/lekcija/javi.py
 python3 izgled.py
 docker exec -i supabase-db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -q < sigurnost.sql
+docker exec -i supabase-db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -q < video.sql
+install -m 700 video.py /opt/lekcija/video.py
+echo "* * * * * root /opt/lekcija/video.py >> /var/log/lekcija-video.log 2>&1" > /etc/cron.d/lekcija-video
+python3 /opt/lekcija/video.py
 python3 sigurnost.py
 bash mail.sh || echo "MAIL: vidi stanje-mail.txt"
 python3 seo.py
