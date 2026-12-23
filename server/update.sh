@@ -15,4 +15,5 @@ python3 izgled.py
 docker exec -i supabase-db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -q < sigurnost.sql
 python3 sigurnost.py
 bash mail.sh || echo "MAIL: vidi stanje-mail.txt"
+python3 seo.py
 python3 verzija.py
