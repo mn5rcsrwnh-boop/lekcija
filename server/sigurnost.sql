@@ -145,6 +145,22 @@ end $$;
 revoke all on function public.admin_ban(uuid, boolean) from public, anon;
 grant execute on function public.admin_ban(uuid, boolean) to authenticated;
 
+-- Admin odbija profil koji ceka: profil se brise, racun ostaje; po zelji se racun i blokira.
+create or replace function public.admin_reject(p_user uuid, p_ban boolean default false) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not is_admin() then raise exception 'Samo za administratora'; end if;
+  if exists (select 1 from tutors where id = p_user and approved) then raise exception 'Profil je već odobren. Prvo ga ukloni s popisa.'; end if;
+  if exists (select 1 from bookings where tutor_id = p_user) then raise exception 'Instruktor ima satove u povijesti, pa se profil ne briše. Dovoljno je da nije na popisu.'; end if;
+  if p_ban then
+    if exists (select 1 from profiles where id = p_user and role = 'admin') then raise exception 'Administrator se ne može isključiti'; end if;
+    insert into bans (user_id) values (p_user) on conflict do nothing;
+  end if;
+  delete from tutors where id = p_user;
+end $$;
+revoke all on function public.admin_reject(uuid, boolean) from public, anon;
+grant execute on function public.admin_reject(uuid, boolean) to authenticated;
+
 -- Ucenici: aplikacija nikome, ni administratoru, ne daje popis imena ni mailova. Admin vidi samo zbroj.
 drop policy if exists p_self on public.profiles;
 create policy p_self on public.profiles for select using (id = auth.uid());

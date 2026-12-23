@@ -57,9 +57,22 @@ export function createSafety({ sb, q, esc, toast, me, view, needLogin, refresh }
     });
   }
 
+  function reject(o) {
+    sheet(`<h2>Odbiti: ${esc(o.name)}?</h2><p class="sb">Profil se trajno briše i nestaje iz Admina. Osoba ne dobiva poruku.</p>
+      <label class="check"><input type="checkbox" name="ban"> Lažan profil: blokiraj i račun</label>
+      <p class="sb">Ako ne označiš, osoba može popraviti profil i ponovno ga poslati.</p>
+      <p class="err" role="alert"></p><button class="go bad">Odbij profil</button><button type="button" class="gh" data-close>Odustani</button>`,
+    async d => {
+      await run(sb.rpc('admin_reject', { p_user: o.user, p_ban: d.querySelector('[name=ban]').checked }));
+      toast('Profil je odbijen');
+      refresh();
+    });
+  }
+
   view.addEventListener('click', async e => {
-    const b = e.target.closest('[data-report],[data-block],[data-unblock]');
+    const b = e.target.closest('[data-report],[data-block],[data-unblock],[data-reject]');
     if (!b) return;
+    if (b.dataset.reject) return reject(JSON.parse(b.dataset.reject));
     if (b.dataset.report) return report(JSON.parse(b.dataset.report));
     if (b.dataset.block) return block(JSON.parse(b.dataset.block));
     await q(sb.from('blocks').delete().eq('blocked', b.dataset.unblock));
@@ -102,6 +115,7 @@ export function createSafety({ sb, q, esc, toast, me, view, needLogin, refresh }
       };
     },
 
+    rejectBtn: t => t.approved ? '' : `<button type="button" data-reject="${data({ user: t.id, name: t.display_name })}">Odbij</button>`,
     roomHint: b => /\.daily\.co\//.test(b.room_url || '') && Date.parse(b.starts_at) - 6e5 > Date.now() ? '<span class="sb" style="flex-basis:100%">Učionica se otvara 10 minuta prije sata.</span>' : '',
 
     async adminVideo(box) {

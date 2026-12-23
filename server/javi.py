@@ -11,6 +11,8 @@ R=q("select coalesce(json_agg(json_build_object('id','r'||id,'ime','PRIJAVA: '||
 T+=R
 done=set(open(F).read().split()) if os.path.exists(F) else set()
 new=[t for t in T if str(t['id']) not in done]
+# Tko vise ne ceka (odbijen ili odobren) brise se s popisa, pa novo slanje istog profila opet javlja.
+if done-{str(t['id']) for t in T}: open(F,'w').write(''.join(str(t['id'])+'\n' for t in T if str(t['id']) in done))
 if not new: raise SystemExit
 to=q("select coalesce(json_agg(u.email),'[]') from auth.users u join public.profiles p on p.id=u.id where p.role='admin'")
 if not to: raise SystemExit('nema admina')
