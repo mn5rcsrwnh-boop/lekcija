@@ -118,5 +118,23 @@ end $$;
 revoke all on function public.admin_ban(uuid, boolean) from public, anon;
 grant execute on function public.admin_ban(uuid, boolean) to authenticated;
 
+-- Ucenici: aplikacija nikome, ni administratoru, ne daje popis imena ni mailova. Admin vidi samo zbroj.
+drop policy if exists p_self on public.profiles;
+create policy p_self on public.profiles for select using (id = auth.uid());
+drop policy if exists b_read on public.bookings;
+create policy b_read on public.bookings for select using (student_id = auth.uid() or tutor_id = auth.uid());
+create or replace function public.admin_stats() returns json
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not is_admin() then raise exception 'Samo za administratora'; end if;
+  return json_build_object(
+    'students', (select count(*) from profiles where role = 'student'),
+    'week', (select count(*) from profiles where role = 'student' and created_at > now() - interval '7 days'),
+    'active', (select count(distinct student_id) from bookings),
+    'bookings', (select count(*) from bookings));
+end $$;
+revoke all on function public.admin_stats() from public, anon;
+grant execute on function public.admin_stats() to authenticated;
+
 notify pgrst, 'reload schema';
 commit;

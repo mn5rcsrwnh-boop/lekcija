@@ -26,6 +26,14 @@ if 'createSafety' not in s:
     r("sb.auth.onAuthStateChange(async (event) => {","(f => sb.auth.onAuthStateChange(e => { setTimeout(() => f(e), 0); }))(async (event) => {",'auth')
     r("mimo pravila platforme radi izbjegavanja provizije.</p>","mimo pravila platforme radi izbjegavanja provizije.</p>\n<p>Uvrede, prijetnje i neprimjeren sadržaj ne toleriramo. Svaki profil i recenziju možeš prijaviti, a svaku osobu blokirati. Prijave pregledavamo u roku od 24 sata, uklanjamo sporan sadržaj i isključujemo korisnike koji krše pravila.</p>",'uvjeti')
     r("<p><b>Kako obrisati račun?</b>","<p><b>Kako prijaviti ili blokirati nekoga?</b> Na profilu instruktora, uz recenziju ili uz rezervaciju odaberi Prijavi ili Blokiraj.</p>\n<p><b>Kako obrisati račun?</b>",'podrska')
+if 'admin_stats' not in s:
+    r("q(sb.from('bookings').select('id', { count: 'exact', head: true }))","q(sb.rpc('admin_stats'))",'brojke 1')
+    r("<b>${nBook}</b>","<b>${nBook.bookings}</b>",'brojke 2')
+    r('<div id="reports"></div>','''<h2 class="sec">Učenici</h2>
+    <div class="facts"><div><b>${nBook.students}</b><small>ukupno</small></div><div><b>${nBook.week}</b><small>novih u 7 dana</small></div><div><b>${nBook.active}</b><small>s rezervacijom</small></div></div>
+    <p class="sb">Imena i emailovi učenika ovdje se namjerno ne prikazuju.</p>
+    <div id="reports"></div>''','brojke 3')
+    r("obavijesti o terminima i sprječavanje zlouporabe.</p>","obavijesti o terminima i sprječavanje zlouporabe.</p>\n<p>Ime učenika vidi samo instruktor kod kojeg je rezervirao sat. U administraciji platforme prikazujemo samo ukupan broj učenika, bez imena i emailova. Iznimka je prijava zlouporabe, koja sadrži ime prijavljene osobe. Samoj bazi pristupamo samo radi održavanja, sigurnosti ili zakonske obveze.</p>",'privatnost')
 s=re.sub(r"\./sigurnost\.js\?v=\w+","./sigurnost.js?v="+V,s)
 w=x=open(A+'sw.js',encoding='utf-8').read()
 if 'js/sigurnost.js' not in w:
