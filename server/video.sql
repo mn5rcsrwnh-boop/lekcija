@@ -67,7 +67,7 @@ begin
   if not is_admin() then raise exception 'Samo za administratora'; end if;
   if trim(coalesce(p,'')) !~ '^[A-Za-z0-9_-]{20,200}$' then raise exception 'To ne izgleda kao ključ. Kopiraj cijeli API key.'; end if;
   insert into tajne values ('daily', trim(p)) on conflict (k) do update set v = excluded.v;
-  update app_settings set video_poruka = null;
+  update app_settings set video_poruka = null where id;
 end $$;
 revoke all on function public.admin_video(), public.admin_video_key(text) from public, anon;
 grant execute on function public.admin_video(), public.admin_video_key(text) to authenticated;
