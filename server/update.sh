@@ -11,4 +11,5 @@ bash admin.sh
 install -m 700 javi.py /opt/lekcija/javi.py
 echo "*/10 * * * * root /opt/lekcija/javi.py >> /var/log/lekcija-javi.log 2>&1" > /etc/cron.d/lekcija-javi
 python3 /opt/lekcija/javi.py
+python3 izgled.py
 python3 verzija.py
