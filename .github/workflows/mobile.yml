@@ -39,7 +39,7 @@ jobs:
       - env: { GH_TOKEN: '${{ github.token }}' }
         run: gh release upload proba ../android.png --clobber
   ios:
-    runs-on: macos-15
+    runs-on: macos-26-intel
     defaults: { run: { working-directory: mobile } }
     steps:
       - uses: actions/checkout@v5
