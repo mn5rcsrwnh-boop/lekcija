@@ -147,3 +147,15 @@ body{padding-bottom:40px}.view{padding-top:20px}.cbar{bottom:0;padding-bottom:16
 @media (hover:hover){.nav a:hover,.gh:hover,.row2 button:hover{background-color:var(--fill)}.tc:hover,.kv.lnk:hover{background:light-dark(#FFFDFA,#222631)}}
 @media (prefers-reduced-transparency:reduce){.nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}.bar::before{bottom:0;background:var(--page);-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask:none;mask:none}}
 @media (prefers-contrast:more){:root{--mute:light-dark(#3D414B,#D3D7DF);--line:light-dark(#8C8F98,#8C93A3)}}
+
+/* Prijavi, blokiraj, kod iz maila */
+.safe{display:flex;gap:20px;justify-content:flex-end;margin:6px 0 -8px}
+.safe button{border:0;background:none;padding:0 4px;min-height:44px;font-size:.875rem;font-weight:600;color:var(--mute)}
+.err{color:light-dark(#B3271A,#FF9A8E);font-size:.9375rem;font-weight:600;margin:8px 0 0}.err:empty{display:none}
+.code{font-size:1.75rem;font-weight:700;letter-spacing:.25em;text-align:center;min-height:64px;font-variant-numeric:tabular-nums}
+.sheet{width:100%;max-width:520px;margin:auto auto 0;border:0;border-radius:28px 28px 0 0;padding:24px var(--gut) calc(20px + var(--sab));background:var(--page);color:var(--ink);max-height:90dvh;overflow:auto}
+.sheet::backdrop{background:rgb(10 12 18/.45)}
+.sheet h2{font-size:1.375rem;line-height:1.25;overflow-wrap:anywhere}.sheet .sb{margin:8px 0 0}
+.go.bad{background:#C42E1F;color:#fff}
+@media (min-width:760px){.sheet{margin:auto;border-radius:28px;padding-bottom:24px}}
+@media (prefers-reduced-motion:no-preference){.sheet[open]{animation:gore .3s cubic-bezier(.2,.8,.2,1)}@keyframes gore{from{transform:translateY(40%);opacity:0}}}

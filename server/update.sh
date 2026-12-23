@@ -12,4 +12,7 @@ install -m 700 javi.py /opt/lekcija/javi.py
 echo "*/10 * * * * root /opt/lekcija/javi.py >> /var/log/lekcija-javi.log 2>&1" > /etc/cron.d/lekcija-javi
 python3 /opt/lekcija/javi.py
 python3 izgled.py
+docker exec -i supabase-db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -q < sigurnost.sql
+python3 sigurnost.py
+bash mail.sh || echo "MAIL: vidi stanje-mail.txt"
 python3 verzija.py
