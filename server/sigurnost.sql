@@ -101,6 +101,33 @@ create trigger zz_tekst_guard before insert or update on public.reviews for each
 drop trigger if exists zz_tekst_guard on public.tutors;
 create trigger zz_tekst_guard before insert or update on public.tutors for each row execute function public.tekst_guard();
 
+-- Ime instruktora: treba ime i prezime; poznata povijesna imena, osudjeni ratni zlocinci i likovi iz crtica ne prolaze.
+create or replace function public.ime_norm(t text) returns text
+language sql immutable set search_path = '' as $$
+  select trim(regexp_replace(translate(replace(replace(replace(lower(coalesce(t,'')), 'џ','dz'), 'љ','lj'), 'њ','nj'),
+    'čćšžđабвгдђежзијклмнопрстћуфхцчш', 'ccszdabvgddezzijklmnoprstcufhccs'), '[^a-z]+', ' ', 'g'));
+$$;
+create or replace function public.ime_guard() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare n text; r text;
+begin
+  if tg_op = 'UPDATE' and new.display_name is not distinct from old.display_name and not (new.approved and not old.approved) then return new; end if;
+  n := ime_norm(new.display_name);
+  if new.display_name ~ '[0-9@]' or position(' ' in n) = 0 then
+    raise exception 'Upiši svoje pravo ime i prezime.';
+  end if;
+  for r in select unnest(array['radovan karadzic','ratko mladic','slobodan milosevic','slobodan praljak','ante pavelic','vojislav seselj',
+    'zeljko raznatovic','adolf hitler','josif staljin','benito mussolini','josip broz','osama bin laden','miki maus','mickey mouse','donald duck',
+    'paja patak','super man','spider man','bat man','john doe']) loop
+    if (' '||n||' ') like ('% '||r||' %') or (split_part(n,' ',2)||' '||split_part(n,' ',1)) = r then
+      raise exception 'Upiši svoje pravo ime i prezime. Ako se stvarno tako zoveš, piši na podrska@lekcija.ba';
+    end if;
+  end loop;
+  return new;
+end $$;
+drop trigger if exists zz_ime_guard on public.tutors;
+create trigger zz_ime_guard before insert or update on public.tutors for each row execute function public.ime_guard();
+
 -- Admin iskljucuje korisnika: profil nestaje s popisa, buduci sati se otkazuju, nove rezervacije i recenzije nisu moguce.
 create or replace function public.admin_ban(p_user uuid, p_on boolean) returns void
 language plpgsql security definer set search_path = public as $$
