@@ -2,7 +2,7 @@
 # Sve ili nista: ako ijedno mjesto nije nadjeno, nista se ne mijenja. Smije se pokretati vise puta.
 import re,os,shutil,sys
 A=(sys.argv[1] if len(sys.argv)>1 else '/opt/lekcija')+'/app/'
-V='1'
+V='2'
 def rd(f): return open(A+f,encoding='utf-8').read()
 def sub1(s,old,new,ime):
     # razmaci i novi redovi se ne racunaju

@@ -14,8 +14,10 @@ body{background:var(--page);font-size:1.0625rem;line-height:1.4;-webkit-font-smo
 button,a,select,label.check{touch-action:manipulation}
 
 /* Gornja traka i izbornik: jedino staklo u aplikaciji */
-.bar,.nav{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
-.bar{min-height:calc(52px + env(safe-area-inset-top,0px));padding:calc(8px + env(safe-area-inset-top,0px)) var(--gut) 8px;border-bottom:.5px solid var(--glass-line)}
+.nav{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+.bar{min-height:calc(52px + env(safe-area-inset-top,0px));padding:calc(8px + env(safe-area-inset-top,0px)) var(--gut) 8px;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;isolation:isolate}
+/* Meki rub: sadrzaj se gubi ispod trake umjesto da udari u crtu */
+.bar::before{content:"";position:absolute;inset:0 0 -20px;z-index:-1;pointer-events:none;background:linear-gradient(var(--page) 45%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
 .logo{min-height:36px}.logo img{height:28px}
 .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nav{left:50%;right:auto;bottom:calc(10px + var(--sab));transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);gap:2px;padding:4px;border:.5px solid var(--glass-line);border-radius:32px;box-shadow:inset 0 1px 0 var(--glass-hi),0 8px 28px rgb(22 26 35/.16),0 1px 3px rgb(22 26 35/.08)}
@@ -143,5 +145,5 @@ select{appearance:none;-webkit-appearance:none;padding-inline-end:32px;text-over
 .who{max-width:180px}
 body{padding-bottom:40px}.view{padding-top:20px}.cbar{bottom:0;padding-bottom:16px}}
 @media (hover:hover){.nav a:hover,.gh:hover,.row2 button:hover{background-color:var(--fill)}.tc:hover,.kv.lnk:hover{background:light-dark(#FFFDFA,#222631)}}
-@media (prefers-reduced-transparency:reduce){.bar,.nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-transparency:reduce){.nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}.bar::before{bottom:0;background:var(--page);-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask:none;mask:none}}
 @media (prefers-contrast:more){:root{--mute:light-dark(#3D414B,#D3D7DF);--line:light-dark(#8C8F98,#8C93A3)}}
