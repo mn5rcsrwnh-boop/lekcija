@@ -1,0 +1,10 @@
+{
+  "name": "lekcija-mobile", "version": "1.0.0", "private": true, "type": "module",
+  "scripts": { "web": "node build.mjs" },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0", "@capacitor/app": "^8.0.0", "@capacitor/browser": "^8.0.0", "@capacitor/core": "^8.0.0",
+    "@capacitor/filesystem": "^8.0.0", "@capacitor/ios": "^8.0.0", "@capacitor/local-notifications": "^8.0.0", "@capacitor/share": "^8.0.0",
+    "@fontsource-variable/dm-sans": "^5.0.0", "@supabase/supabase-js": "^2.0.0"
+  },
+  "devDependencies": { "@capacitor/assets": "^3.0.0", "@capacitor/cli": "^8.0.0", "esbuild": "^0.25.0", "sharp": "^0.34.0" }
+}

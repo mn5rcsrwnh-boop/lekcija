@@ -1,0 +1,54 @@
+name: Mobilna aplikacija
+on:
+  push: { branches: [main], paths: ['mobile/**', '.github/workflows/mobile.yml'] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: mobile, cancel-in-progress: true }
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm install --no-audit --no-fund
+      - run: npm run web
+      - run: npx cap add android && npx capacitor-assets generate --android
+      - run: cd android && ./gradlew assembleDebug --no-daemon -q
+      - run: mv android/app/build/outputs/apk/debug/app-debug.apk ../Lekcija-proba.apk
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view proba >/dev/null 2>&1 || gh release create proba --prerelease --title "Lekcija - probna verzija" --notes "Samo za testiranje. Nije za objavu."
+          gh release upload proba ../Lekcija-proba.apk --clobber
+  ios:
+    runs-on: macos-26
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - run: npm run web
+      - run: npx cap add ios && npx capacitor-assets generate --ios
+      - name: Postavke za App Store
+        run: |
+          P=ios/App/App/Info.plist
+          plutil -replace ITSAppUsesNonExemptEncryption -bool NO $P
+          plutil -replace CFBundleDevelopmentRegion -string hr $P
+          plutil -replace CFBundleLocalizations -json '["hr"]' $P
+      - name: Gradnja za simulator (bez Apple racuna)
+        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO -quiet build
+      - name: Slika iz simulatora
+        run: |
+          U=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot $U; xcrun simctl bootstatus $U -b
+          xcrun simctl install $U dd/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch $U ba.lekcija.app; sleep 25
+          xcrun simctl io $U screenshot ../iphone.png
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view proba >/dev/null 2>&1 || gh release create proba --prerelease --title "Lekcija - probna verzija" --notes "Samo za testiranje. Nije za objavu." || true
+          gh release upload proba ../iphone.png --clobber
