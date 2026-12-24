@@ -58,6 +58,12 @@ if 'adminPotvrde' not in s:
 if 'mailBtn' not in s:
     r('${S.unmark(t)}','${S.unmark(t)}${S.mailBtn(t)}','mail 1')
     r("S.adminPotvrde($('#potvrde'));","S.adminPotvrde($('#potvrde')); S.adminMail();",'mail 2')
+if 'class="tl"' not in s:
+    # Okviri za prikaz u dva stupca na racunalu (css/ios.css)
+    r("Učenici ga još ne vide.</div>' : ''} <div class=\"hero\">","Učenici ga još ne vide.</div>' : ''}\n    <div class=\"tl\"><div class=\"hero\">",'stupci 1')
+    r('<h2 class="sec">Slobodni termini</h2>','</div><div class="tt"><h2 class="sec">Slobodni termini</h2>','stupci 2')
+    r('<h2 class="sec">Recenzije (${revs.length})</h2>','</div><div class="tr"><h2 class="sec">Recenzije (${revs.length})</h2>','stupci 3')
+    r('${S.tutorActions(t)} <div class="cbar">','${S.tutorActions(t)}</div>\n    <div class="cbar">','stupci 4')
 s=re.sub(r"\./sigurnost\.js\?v=\w+","./sigurnost.js?v="+V,s)
 w=x=open(A+'sw.js',encoding='utf-8').read()
 if 'js/sigurnost.js' not in w:

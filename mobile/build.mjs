@@ -36,5 +36,5 @@ await sharp(svg, { density: 600 }).resize(1024, 1024).flatten(flat).png().toFile
 await sharp(await get('icons/icon-maskable.svg', true).catch(() => svg), { density: 600 }).resize(1024, 1024).flatten(flat).png().toFile('assets/icon-foreground.png');
 await sharp({ create: { width: 1024, height: 1024, channels: 3, ...flat } }).png().toFile('assets/icon-background.png');
 const logo = await sharp(svg, { density: 600 }).resize(420, 420).png().toBuffer();
-for (const [n, c] of [['splash', '#F5F2EE'], ['splash-dark', '#0D0F14']]) await sharp({ create: { width: 2732, height: 2732, channels: 3, background: c } }).composite([{ input: logo }]).png().toFile(`assets/${n}.png`);
+for (const [n, c] of [['splash', '#F6F2EC'], ['splash-dark', '#F6F2EC']]) await sharp({ create: { width: 2732, height: 2732, channels: 3, background: c } }).composite([{ input: logo }]).png().toFile(`assets/${n}.png`);
 console.log('WEB OK', [...files].join(' '));

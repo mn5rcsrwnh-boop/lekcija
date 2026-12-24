@@ -2,7 +2,7 @@
 # Sve ili nista: ako ijedno mjesto nije nadjeno, nista se ne mijenja. Smije se pokretati vise puta.
 import re,os,shutil,sys
 A=(sys.argv[1] if len(sys.argv)>1 else '/opt/lekcija')+'/app/'
-V='4'
+V='5'
 def rd(f): return open(A+f,encoding='utf-8').read()
 def sub1(s,old,new,ime):
     # razmaci i novi redovi se ne racunaju
@@ -18,6 +18,11 @@ if 'css/ios.css' not in s:
     s,n=re.subn(r'<link\b[^>]*css/app\.css[^>]*>',lambda m:m.group(0)+'\n<link rel="stylesheet" href="css/ios.css?v='+V+'">',s)
     if n!=1: raise SystemExit('izgled: app.css u index.html nadjeno %d puta'%n)
 else: s=re.sub(r'css/ios\.css(\?v=\w+)?','css/ios.css?v='+V,s)
+# Uvijek svijetlo: jedna boja trake umjesto svijetle i tamne.
+if 'prefers-color-scheme' in s:
+    s=re.sub(r'<meta name="theme-color"[^>]*prefers-color-scheme: dark[^>]*>\s*','',s)
+    s,n=re.subn(r'<meta name="theme-color"[^>]*prefers-color-scheme[^>]*>','<meta name="theme-color" content="#F6F2EC">',s)
+    if n!=1: raise SystemExit('izgled: boja trake nadjeno %d puta'%n)
 out['index.html']=s
 
 s=rd('js/app.js')

@@ -3,13 +3,15 @@
    - sadrzaj je na punim povrsinama, staklo imaju samo gornja traka i izbornik
    - sve sto se dodiruje ima najmanje 44 px, tekst najmanje 11 px, kontrast najmanje 4,5:1 */
 /* Bez light-dark(): stariji iPhone (prije 17.5) i Android ga ne razumiju. */
-:root{--ink:#161A23;--line2:#8C8F98;--acc:#F0532D;--acc-ink:#B8361A;--acc2:#FFE3DA;--blue:#3550E8;--blue-ink:#2A41C4;--blue2:#E2E7FF;--mint:#BFE8D9;--focus:#3550E8;--bg:#FFFFFF;--page:#F5F2EE;--card:#F5F2EE;--mute:#5A5F6B;--line:#E3DED6;--fill:rgb(118 112 100/.13);--glass:rgb(255 255 255/.74);--glass-line:rgb(22 26 35/.09);--glass-hi:rgb(255 255 255/.95);--c1:#fff;--c2:#B3271A;--c3:#8A5F00;--c4:#fff;--c5:#E2DDD5;--c6:#CFC8BC;--c7:#FFFDFA;--c8:#11673b;--c9:#F8D7D4;--c10:#8f2119;
+/* Uvijek svijetlo, kao lekcija.ba, i kad je uredjaj u tamnom nacinu. */
+:root{color-scheme:light;--ink:#161A23;--line2:#8C8F98;--acc:#F0532D;--acc-ink:#B8361A;--acc2:#FFE3DA;--blue:#3550E8;--blue-ink:#2A41C4;--blue2:#E2E7FF;--mint:#BFE8D9;--focus:#3550E8;--bg:#FFFFFF;--page:#F6F2EC;--card:#F6F2EC;--mute:#5A5F6B;--line:#E3DED6;--fill:rgb(118 112 100/.13);--glass:rgb(255 255 255/.74);--glass-line:rgb(22 26 35/.09);--glass-hi:rgb(255 255 255/.95);--c1:#fff;--c2:#B3271A;--c3:#8A5F00;--c4:#fff;--c5:#E2DDD5;--c6:#CFC8BC;--c7:#FFFDFA;--c8:#11673b;--c9:#F8D7D4;--c10:#8f2119;
 --warm:var(--bg);--r-md:14px;--r-lg:22px;--gut:16px;--sab:env(safe-area-inset-bottom,0px);--shadow:0 1px 3px rgb(22 26 35/.12),0 3px 8px rgb(22 26 35/.06)}
-@media (prefers-color-scheme:dark){:root{--ink:#F4F1EC;--line2:#6B7080;--acc:#FF7352;--acc-ink:#FF8F73;--acc2:#3A1F18;--blue:#7C8FFF;--blue-ink:#A9B6FF;--blue2:#1C2348;--mint:#1E3A31;--focus:#7C8FFF;--bg:#1C1F28;--page:#0D0F14;--card:#272B36;--mute:#A9AEB9;--line:#323744;--fill:rgb(130 138 158/.24);--glass:rgb(34 38 48/.72);--glass-line:rgb(255 255 255/.13);--glass-hi:rgb(255 255 255/.12);--c1:#4A5061;--c2:#FF9A8E;--c3:#F2B824;--c4:#161A23;--c5:#2A2E39;--c6:#4A5061;--c7:#222631;--c8:#BFE8D9;--c9:#3a1a17;--c10:#F8B4AD}}
 html{-webkit-text-size-adjust:100%;background:var(--page)}
 body{background:var(--page);font-size:1.0625rem;line-height:1.4;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding-bottom:calc(104px + var(--sab))}
 .view{max-width:640px;padding:8px var(--gut) 24px}
 button,a,select,label.check{touch-action:manipulation}
+
+.lg-l{display:block!important}.lg-d{display:none!important}
 
 /* Gornja traka i izbornik: jedino staklo u aplikaciji */
 .nav{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
@@ -146,7 +148,6 @@ body{padding-bottom:40px}.view{padding-top:20px}.cbar{bottom:0;padding-bottom:16
 @media (hover:hover){.nav a:hover,.gh:hover,.row2 button:hover{background-color:var(--fill)}.tc:hover,.kv.lnk:hover{background:var(--c7)}}
 @media (prefers-reduced-transparency:reduce){.nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}.bar::before{bottom:0;background:var(--page);-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask:none;mask:none}}
 @media (prefers-contrast:more){:root{--mute:#3D414B;--line:#8C8F98}}
-@media (prefers-contrast:more) and (prefers-color-scheme:dark){:root{--mute:#D3D7DF;--line:#8C93A3}}
 
 /* Prijavi, blokiraj, kod iz maila */
 .safe{display:flex;gap:20px;justify-content:flex-end;margin:6px 0 -8px}
@@ -161,3 +162,56 @@ body{padding-bottom:40px}.view{padding-top:20px}.cbar{bottom:0;padding-bottom:16
 @media (prefers-reduced-motion:no-preference){.sheet[open]{animation:gore .3s cubic-bezier(.2,.8,.2,1)}@keyframes gore{from{transform:translateY(40%);opacity:0}}}
 
 .pill.done{color:var(--c8)}.pill.declined,.pill.cancelled{background:var(--c9);color:var(--c10)}
+
+/* Racunalo: ista sirina, traka i velicine kao na lekcija.ba */
+@media (min-width:960px){
+:root{--w:1104px;--gut:24px}
+.bar{min-height:76px;padding:0 max(var(--gut),calc((100% - var(--w))/2));background:var(--page);border-bottom:1px solid var(--line)}
+.bar::before{display:none}
+.logo img{height:34px;width:auto}
+.nav{top:16px}
+.who{font-size:.9375rem}
+.view{max-width:calc(760px + 2*var(--gut));padding-top:36px;padding-bottom:72px}
+.view:has(>#list),.view:has(>.tt),.view:has(>#tab){max-width:calc(var(--w) + 2*var(--gut))}
+.hello{font-size:3rem;line-height:1.08;letter-spacing:-.04em;margin:0 0 28px}
+.seg button,.chip{cursor:pointer}
+.tc{transition:box-shadow .2s,transform .2s}
+.tc:hover{background:var(--bg);box-shadow:var(--shadow);transform:translateY(-1px)}
+
+/* Trazi: filtri lijevo, instruktori desno */
+.view:has(>#list){display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:repeat(4,auto) 1fr;column-gap:32px}
+.view>.hello:has(~#list){grid-column:1/-1}
+.view:has(>#list)>.seg{grid-area:2/1;margin:0 0 12px}
+.view:has(>#list)>.filt{grid-area:3/1;grid-template-columns:1fr;gap:10px;margin:0 0 20px}
+.view:has(>#list)>.filt select{min-height:50px;font-size:1rem;padding:0 34px 0 16px;border-radius:14px;background-position:right 14px center;background-size:16px}
+.view:has(>#list)>.chips{grid-area:4/1;flex-wrap:wrap;overflow:visible;margin:0;padding:0;gap:8px;align-content:flex-start}
+.view:has(>#list) .chip{min-height:38px;padding:0 14px;font-size:.875rem}
+.view:has(>#list)>.srch{grid-area:2/2;margin:0;align-self:start}
+.view:has(>#list)>.srch .inp{min-height:50px}
+#list{grid-area:3/2/6/3}
+#list .cnt{margin:4px 0 12px 4px;font-size:.9375rem}
+#list .tc{padding:22px 24px;gap:20px;margin-bottom:12px}
+#list .tc .av{width:72px!important;height:72px!important;font-size:24px!important}
+#list .tc b{font-size:1.25rem}#list .tc .sb{font-size:.9375rem}#list .pr b{font-size:1.5rem}#list .pr small{font-size:.875rem}
+
+/* Profil instruktora: podaci lijevo, termini desno */
+.view:has(>.tt){display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto auto 1fr;column-gap:40px;align-items:start}
+.view:has(>.tt)>.top,.view:has(>.tt)>.warn{grid-column:1/-1}
+.tl{grid-column:1;grid-row:3/5}.tt{grid-column:2;grid-row:3;background:var(--bg);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:24px 24px 8px}
+.view>.tt~.cbar{grid-column:2;grid-row:4;position:static;background:var(--bg);border-radius:0 0 var(--r-lg) var(--r-lg);padding:12px 24px 24px}
+.tr{grid-column:1;grid-row:5}
+.view:has(>.tt){grid-template-rows:auto auto auto 1fr auto}
+.tt .sec{margin-top:0}
+.tt .days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:0;overflow:visible}
+.tt .day{min-width:0;background:var(--card);padding:6px 2px}
+.tt .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0 8px}.tt .slots>.sb{grid-column:1/-1}
+.tt .slot{min-width:0;background:var(--card)}
+.tt :is(.day,.slot)[aria-pressed=true]{background:var(--ink)}
+.tl .hero .av{width:104px!important;height:104px!important;font-size:36px!important}
+.tl .hero{gap:24px}.tl .hero h2{font-size:2.5rem;letter-spacing:-.035em}
+.tl>p{font-size:1.125rem;line-height:1.55}
+
+/* Instruktor: kartice i kalendar preko cijele sirine, obrasci citljive sirine */
+#tab:not(:has(.cal)){max-width:760px}
+.view:has(>#tab)>.chips{margin-bottom:24px}
+}

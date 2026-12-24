@@ -1,6 +1,6 @@
 # Oznaka verzije na datotekama aplikacije, da nitko ne ostane na staroj. Povecaj V kad se mijenja app/js ili app/css.
 import re
-V='14'; A='/opt/lekcija/app/'
+V='15'; A='/opt/lekcija/app/'
 def ed(f,pairs):
     s=open(A+f,encoding='utf-8').read(); o=s
     for p,r in pairs:

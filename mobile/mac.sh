@@ -36,6 +36,7 @@ if [ -d ios ]; then npx cap sync ios; else npx cap add ios; fi
 npx capacitor-assets generate --ios
 P=ios/App/App/Info.plist
 plutil -replace ITSAppUsesNonExemptEncryption -bool NO $P
+plutil -replace UIUserInterfaceStyle -string Light $P
 plutil -replace CFBundleDevelopmentRegion -string hr $P
 plutil -replace CFBundleLocalizations -json '["hr"]' $P
 plutil -replace NSCameraUsageDescription -string 'Kamera služi za slikanje diplome kad instruktor traži potvrdu obrazovanja.' $P

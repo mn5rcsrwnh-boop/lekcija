@@ -20,7 +20,7 @@ if (Capacitor.isNativePlatform()) {
       const data = await blobs.get(a.href).text(); blobs.delete(a.href);
       const { uri } = await Filesystem.writeFile({ path: a.download, data, directory: Directory.Cache, encoding: Encoding.UTF8 });
       Share.share({ title: 'Dodaj u kalendar', files: [uri] }).catch(() => {});
-    } else if (/^https:/.test(a.href)) { e.preventDefault(); Browser.open({ url: a.href, toolbarColor: '#F5F2EE' }); }
+    } else if (/^https:/.test(a.href)) { e.preventDefault(); Browser.open({ url: a.href, toolbarColor: '#F6F2EC' }); }
   }, true);
 
   // Podsjetnik sat vremena prije potvrdjenog sata. Dopustenje se trazi tek kad postoji prvi takav sat.

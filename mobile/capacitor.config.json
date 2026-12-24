@@ -1,6 +1,6 @@
 {
   "appId": "ba.lekcija.app", "appName": "Lekcija", "webDir": "www",
-  "ios": { "contentInset": "never", "backgroundColor": "#F5F2EE" },
-  "android": { "backgroundColor": "#F5F2EE" },
-  "plugins": { "LocalNotifications": { "iconColor": "#F0532D" } }
+  "ios": { "contentInset": "never", "backgroundColor": "#F6F2EC" },
+  "android": { "backgroundColor": "#F6F2EC" },
+  "plugins": { "SystemBars": { "style": "LIGHT" }, "LocalNotifications": { "iconColor": "#F0532D" } }
 }
