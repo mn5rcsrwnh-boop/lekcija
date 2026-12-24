@@ -64,6 +64,11 @@ if 'class="tl"' not in s:
     r('<h2 class="sec">Slobodni termini</h2>','</div><div class="tt"><h2 class="sec">Slobodni termini</h2>','stupci 2')
     r('<h2 class="sec">Recenzije (${revs.length})</h2>','</div><div class="tr"><h2 class="sec">Recenzije (${revs.length})</h2>','stupci 3')
     r('${S.tutorActions(t)} <div class="cbar">','${S.tutorActions(t)}</div>\n    <div class="cbar">','stupci 4')
+if 'Odaberi grad' not in s:
+    # Grad se bira odmah ispod imena i nije unaprijed odabran.
+    r("levels: [], city: 'Sarajevo',","levels: [], city: '',",'grad 1')
+    r('<label class="lab">Grad<select id="ct">${cityOpts(v.city)}</select></label>','','grad 2')
+    r('<label class="lab">Obrazovanje<input class="inp" id="ed" required','<label class="lab">Grad u kojem držiš satove<select id="ct" required><option value="" ${v.city ? \'\' : \'selected\'} disabled>Odaberi grad</option>${cityOpts(v.city)}</select></label>\n    <label class="lab">Obrazovanje<input class="inp" id="ed" required','grad 3')
 s=re.sub(r"\./sigurnost\.js\?v=\w+","./sigurnost.js?v="+V,s)
 w=x=open(A+'sw.js',encoding='utf-8').read()
 if 'js/sigurnost.js' not in w:
