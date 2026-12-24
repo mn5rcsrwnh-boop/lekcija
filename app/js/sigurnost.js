@@ -104,7 +104,7 @@ export function createSafety({ sb, q, esc, toast, me, view, needLogin, refresh }
   const pair = (o, canBlock = true) => `<div class="safe"><button type="button" data-report="${data(o)}">${o.what === 'profil' ? 'Prijavi profil' : 'Prijavi'}</button>${canBlock ? `<button type="button" data-block="${data(o)}">Blokiraj</button>` : ''}</div>`;
   const mine = id => me.session?.user.id === id;
 
-  return {
+  const api = {
     blocked, load,
     dropBlocked(list, key) { for (let i = list.length - 1; i >= 0; i--) if (blocked.has(list[i][key])) list.splice(i, 1); },
     tutorActions: t => mine(t.id) ? '' : pair({ what: 'profil', user: t.id, name: t.display_name }),
@@ -140,15 +140,34 @@ export function createSafety({ sb, q, esc, toast, me, view, needLogin, refresh }
     mark: t => t.verified ? `<span class="md v">${OZNAKA[t.provjera] || 'Provjeren'}</span>` : '',
     unmark: t => t.verified ? `<button data-ver="${esc(t.id)}" data-v="false">Makni oznaku</button>` : '',
 
-    mailBtn: t => `<a data-mail="${esc(t.id)}" data-ime="${esc(t.display_name)}" hidden>Pošalji mail</a>`,
-    async adminMail() {
-      const m = await q(sb.rpc('admin_mailovi'));
-      view.querySelectorAll('[data-mail]').forEach(a => {
-        if (!m[a.dataset.mail]) return;
-        a.href = `mailto:${encodeURIComponent(m[a.dataset.mail]).replace('%40', '@')}?subject=${encodeURIComponent('Lekcija: tvoj profil')}&body=${encodeURIComponent(`Bok ${a.dataset.ime.trim().split(/\s+/)[0]},\r\n\r\n`)}`;
-        a.title = m[a.dataset.mail];
-        a.hidden = false;
+    mailBtn: t => `<button data-mail="${data({ id: t.id, ime: t.display_name, ok: t.approved, zn: t.verified })}" hidden>Pošalji mail</button><span class="sb mst" data-mst="${esc(t.id)}" role="status" hidden></span>`,
+    // Mail salje server s podrska@lekcija.ba, ne aplikacija za postu na uredjaju.
+    async adminMail(krug = 0) {
+      const m = await q(sb.rpc('admin_poruke'));
+      let ceka = false;
+      view.querySelectorAll('[data-mst]').forEach(e => {
+        const p = m[e.dataset.mst];
+        e.hidden = !p?.stanje;
+        if (!p?.stanje) return;
+        if (p.stanje === 'ceka' || p.stanje === 'salje') ceka = true;
+        e.textContent = p.stanje === 'poslano' ? `Mail poslan ${new Date(p.kad).toLocaleString('hr', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })}` : p.stanje === 'greska' ? `Mail nije poslan: ${p.greska}` : 'Mail se šalje, najviše minutu…';
       });
+      view.querySelectorAll('[data-mail]').forEach(b => {
+        const o = JSON.parse(b.dataset.mail), p = m[o.id];
+        if (!p) return;
+        b.hidden = false;
+        b.onclick = () => {
+          const prvi = p.stanje !== 'poslano' && o.ok;
+          const tekst = `Bok ${o.ime.trim().split(/\s+/)[0]},\n\n${prvi ? `hvala ti što si među prvima na Lekciji! Profil ti je odobren. Da te učenici mogu rezervirati, još samo upiši svoje slobodne termine: Instruktor → Raspored.\n\n${o.zn ? '' : 'Ako želiš, u Profilu možeš poslati i sliku diplome, pa učenici vide oznaku „Diploma provjerena”.\n\n'}Otvori aplikaciju: https://app.lekcija.ba/#/instruktor/raspored\n\nAko zapne, samo odgovori na ovaj mail.` : ''}\n\nTomislav, Lekcija`;
+          const d = sheet(`<h2>Mail: ${esc(o.ime)}</h2><p class="sb">Šalje: <b>podrska@lekcija.ba</b><br>Prima: <b>${esc(p.email)}</b></p>
+            <label class="lab">Naslov<input class="inp" name="n" maxlength="150" required value="Lekcija: tvoj profil"></label>
+            <label class="lab">Poruka<textarea name="t" rows="11" maxlength="5000" required></textarea></label>
+            <p class="err" role="alert"></p><button class="go">Pošalji</button><button type="button" class="gh" data-close>Odustani</button>`,
+            async d => { await run(sb.rpc('admin_posalji_mail', { p_user: o.id, p_naslov: d.querySelector('[name=n]').value, p_tekst: d.querySelector('[name=t]').value })); api.adminMail(); });
+          d.querySelector('[name=t]').value = tekst;
+        };
+      });
+      if (ceka && krug < 30) setTimeout(() => { if (view.querySelector('[data-mst]')) api.adminMail(krug + 1).catch(() => {}); }, 5000);
     },
 
     async potvrda(box, t) {
@@ -262,4 +281,5 @@ export function createSafety({ sb, q, esc, toast, me, view, needLogin, refresh }
       $('#other').onclick = refresh;
     }
   };
+  return api;
 }

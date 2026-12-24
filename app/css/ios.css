@@ -163,6 +163,9 @@ body{padding-bottom:40px}.view{padding-top:20px}.cbar{bottom:0;padding-bottom:16
 
 .pill.done{color:var(--c8)}.pill.declined,.pill.cancelled{background:var(--c9);color:var(--c10)}
 
+.row2>.mst{flex:1 0 100%;order:9}
+.row2 button[hidden],.mst[hidden]{display:none}
+
 /* Racunalo: ista sirina, traka i velicine kao na lekcija.ba */
 @media (min-width:960px){
 :root{--w:1104px;--gut:24px}

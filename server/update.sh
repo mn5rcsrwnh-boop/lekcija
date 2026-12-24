@@ -15,6 +15,9 @@ python3 izgled.py
 docker exec -i supabase-db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -q < sigurnost.sql
 docker exec -i supabase-db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -q < video.sql
 docker exec -i supabase-db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -q < potvrda.sql
+docker exec -i supabase-db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -q < poruke.sql
+install -m 700 poruke.py /opt/lekcija/poruke.py
+echo "* * * * * root /opt/lekcija/poruke.py >> /var/log/lekcija-poruke.log 2>&1" > /etc/cron.d/lekcija-poruke
 # Slike dokumenata ne smiju u kopiju: nocna kopija mora koristiti ovu verziju backup.sh.
 K=$(grep -rhoE '/[^ ;&|]*backup[^ ;&|]*\.sh' /etc/cron.d /etc/crontab /var/spool/cron 2>/dev/null | sort -u || true)
 [ -n "$K" ] || { echo "KOPIJA: ne znam gdje je skripta"; exit 1; }

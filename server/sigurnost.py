@@ -1,7 +1,7 @@
 # Ukljuci js/sigurnost.js u aplikaciju. Sve ili nista; smije se pokretati vise puta.
 import re,os,shutil,sys
 A=(sys.argv[1] if len(sys.argv)>1 else '/opt/lekcija')+'/app/'
-V='5'
+V='6'
 s=o=open(A+'js/app.js',encoding='utf-8').read()
 def r(old,new,ime):
     global s
