@@ -14,6 +14,11 @@ python3 /opt/lekcija/javi.py
 python3 izgled.py
 docker exec -i supabase-db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -q < sigurnost.sql
 docker exec -i supabase-db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -q < video.sql
+docker exec -i supabase-db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -q < potvrda.sql
+# Slike dokumenata ne smiju u kopiju: nocna kopija mora koristiti ovu verziju backup.sh.
+K=$(grep -rhoE '/[^ ;&|]*backup[^ ;&|]*\.sh' /etc/cron.d /etc/crontab /var/spool/cron 2>/dev/null | sort -u || true)
+[ -n "$K" ] || { echo "KOPIJA: ne znam gdje je skripta"; exit 1; }
+for f in $K; do [ "$(readlink -f "$f")" = "$(readlink -f backup.sh)" ] || install -m 700 backup.sh "$f"; done
 install -m 700 video.py /opt/lekcija/video.py
 echo "* * * * * root /opt/lekcija/video.py >> /var/log/lekcija-video.log 2>&1" > /etc/cron.d/lekcija-video
 python3 /opt/lekcija/video.py

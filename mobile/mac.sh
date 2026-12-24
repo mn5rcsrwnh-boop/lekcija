@@ -38,6 +38,8 @@ P=ios/App/App/Info.plist
 plutil -replace ITSAppUsesNonExemptEncryption -bool NO $P
 plutil -replace CFBundleDevelopmentRegion -string hr $P
 plutil -replace CFBundleLocalizations -json '["hr"]' $P
+plutil -replace NSCameraUsageDescription -string 'Kamera služi za slikanje diplome kad instruktor traži potvrdu obrazovanja.' $P
+plutil -replace NSPhotoLibraryUsageDescription -string 'Odabir slike diplome kad instruktor traži potvrdu obrazovanja.' $P
 
 tel(){ xcrun simctl list devices available | grep -E '^ +iPhone' | tail -1 | grep -oE '[0-9A-F-]{36}' || true; }
 D=$(tel)
