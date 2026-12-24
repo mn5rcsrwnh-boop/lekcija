@@ -140,6 +140,17 @@ export function createSafety({ sb, q, esc, toast, me, view, needLogin, refresh }
     mark: t => t.verified ? `<span class="md v">${OZNAKA[t.provjera] || 'Provjeren'}</span>` : '',
     unmark: t => t.verified ? `<button data-ver="${esc(t.id)}" data-v="false">Makni oznaku</button>` : '',
 
+    mailBtn: t => `<a data-mail="${esc(t.id)}" data-ime="${esc(t.display_name)}" hidden>Pošalji mail</a>`,
+    async adminMail() {
+      const m = await q(sb.rpc('admin_mailovi'));
+      view.querySelectorAll('[data-mail]').forEach(a => {
+        if (!m[a.dataset.mail]) return;
+        a.href = `mailto:${encodeURIComponent(m[a.dataset.mail]).replace('%40', '@')}?subject=${encodeURIComponent('Lekcija: tvoj profil')}&body=${encodeURIComponent(`Bok ${a.dataset.ime.trim().split(/\s+/)[0]},\r\n\r\n`)}`;
+        a.title = m[a.dataset.mail];
+        a.hidden = false;
+      });
+    },
+
     async potvrda(box, t) {
       const p = t.verified ? null : await q(sb.rpc('potvrda_moja'));
       if (!box.isConnected) return;

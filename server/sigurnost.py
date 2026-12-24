@@ -1,7 +1,7 @@
 # Ukljuci js/sigurnost.js u aplikaciju. Sve ili nista; smije se pokretati vise puta.
 import re,os,shutil,sys
 A=(sys.argv[1] if len(sys.argv)>1 else '/opt/lekcija')+'/app/'
-V='4'
+V='5'
 s=o=open(A+'js/app.js',encoding='utf-8').read()
 def r(old,new,ime):
     global s
@@ -55,6 +55,9 @@ if 'adminPotvrde' not in s:
     r("Učenici ga još ne vide.</div>' : ''} ${t ? `<div class=\"chips\">","Učenici ga još ne vide. Možeš odmah <a href=\"#/instruktor/profil\">potvrditi obrazovanje</a>.</div>' : ''}\n    ${t ? `<div class=\"chips\">",'potvrda 10')
     r("Lekcija satove ne snima.</p>","Lekcija satove ne snima.</p>\n<p>Instruktor koji želi oznaku o obrazovanju šalje sliku diplome ili potvrde o upisu. Vidi je samo administrator, briše se nakon odluke i ne ulazi u sigurnosne kopije.</p>",'potvrda 11')
     r("<p><b>Kako obrisati račun?</b>","<p><b>Što znači „Diploma provjerena” ili „Student, provjereno”?</b> Instruktor nam je poslao dokument i ime i obrazovanje se slažu s profilom. Oznaka nije jamstvo za kvalitetu sata, zato pogledaj i recenzije.</p>\n<p><b>Kako obrisati račun?</b>",'potvrda 12')
+if 'mailBtn' not in s:
+    r('${S.unmark(t)}','${S.unmark(t)}${S.mailBtn(t)}','mail 1')
+    r("S.adminPotvrde($('#potvrde'));","S.adminPotvrde($('#potvrde')); S.adminMail();",'mail 2')
 s=re.sub(r"\./sigurnost\.js\?v=\w+","./sigurnost.js?v="+V,s)
 w=x=open(A+'sw.js',encoding='utf-8').read()
 if 'js/sigurnost.js' not in w:

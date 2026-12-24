@@ -89,5 +89,14 @@ begin
 end $$;
 revoke all on function public.potvrda_posalji(text,text), public.potvrda_moja(), public.potvrda_povuci(), public.admin_potvrde(), public.admin_potvrda_slika(uuid), public.admin_potvrda(uuid,timestamptz,text,text,text) from public, anon;
 grant execute on function public.potvrda_posalji(text,text), public.potvrda_moja(), public.potvrda_povuci(), public.admin_potvrde(), public.admin_potvrda_slika(uuid), public.admin_potvrda(uuid,timestamptz,text,text,text) to authenticated;
+-- Mailovi samo onih koji imaju instruktorski profil. Ucenici ovdje ne postoje.
+create or replace function public.admin_mailovi() returns json
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not is_admin() then raise exception 'Samo za administratora'; end if;
+  return (select coalesce(json_object_agg(t.id, u.email), '{}') from tutors t join auth.users u on u.id = t.id);
+end $$;
+revoke all on function public.admin_mailovi() from public, anon;
+grant execute on function public.admin_mailovi() to authenticated;
 notify pgrst, 'reload schema';
 commit;
