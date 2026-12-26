@@ -1,5 +1,5 @@
 function buildSlots(avail, busy) {
-  const out = [], earliest = Date.now() + 30 * 6e4;
+  const out = [], earliest = Date.now() + leadMs();
   for (let i = 0; i < 14; i++) {
     const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i);
     const times = new Set();
@@ -14,6 +14,8 @@ function buildSlots(avail, busy) {
   }
   return out;
 }
+// Koliko prije sata se jos moze rezervirati: 30 minuta. Iznimka samo 26.12.2026.: do samog pocetka.
+function leadMs() { return isoDay(new Date()) === '2026-12-26' ? 0 : 30 * 6e4; }
 function isoDay(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 /*---*/
 async function tutorAvailability(box, once = false) {
@@ -48,7 +50,7 @@ async function tutorAvailability(box, once = false) {
     const wd = once ? new Date(v + 'T00:00').getDay() : +v;
     if (once) {
       const last = new Date(v + 'T00:00'); last.setMinutes(min(a) + Math.floor((min(z) - min(a) - 45) / 60) * 60);
-      if (last.getTime() < Date.now() + 30 * 6e4) return toast('Prekasno: sat se rezervira najkasnije 30 minuta prije početka');
+      if (last.getTime() < Date.now() + leadMs()) return toast(leadMs() ? 'Prekasno: sat se rezervira najkasnije 30 minuta prije početka' : 'To vrijeme je već prošlo');
     }
     if (rows.some(r => r.weekday === wd && (!r.datum || (once && r.datum === v)) && min(r.start_time) < min(z) && min(a) < min(r.end_time))) return toast('To vrijeme već imaš u rasporedu');
     btn.disabled = true;
