@@ -16,6 +16,7 @@ docker exec -i supabase-db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1
 docker exec -i supabase-db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -q < video.sql
 docker exec -i supabase-db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -q < potvrda.sql
 docker exec -i supabase-db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -q < poruke.sql
+docker exec -i supabase-db psql -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -q < raspored.sql
 install -m 700 poruke.py /opt/lekcija/poruke.py
 echo "* * * * * root /opt/lekcija/poruke.py >> /var/log/lekcija-poruke.log 2>&1" > /etc/cron.d/lekcija-poruke
 # Slike dokumenata ne smiju u kopiju: nocna kopija mora koristiti ovu verziju backup.sh.
@@ -26,6 +27,7 @@ install -m 700 video.py /opt/lekcija/video.py
 echo "* * * * * root /opt/lekcija/video.py >> /var/log/lekcija-video.log 2>&1" > /etc/cron.d/lekcija-video
 python3 /opt/lekcija/video.py
 python3 sigurnost.py
+python3 raspored.py
 bash mail.sh || echo "MAIL: vidi stanje-mail.txt"
 python3 seo.py
 python3 verzija.py

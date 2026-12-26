@@ -124,6 +124,8 @@ select{appearance:none;-webkit-appearance:none;padding-inline-end:32px;text-over
 .calb{border:0;border-radius:10px;padding:8px 12px}.calb.pending{opacity:1;outline:1.5px dashed var(--acc);outline-offset:-1.5px}.calb.o.pending{outline-color:var(--blue)}
 .av-row{grid-template-columns:1fr 1fr;gap:8px}.av-row select{grid-column:1/-1}
 .av-row button{grid-column:1/-1;font-size:0;min-height:50px;border-radius:16px;background:var(--fill)}
+.av-row .lab{margin:0;min-width:0}.av-row .lab.w{grid-column:1/-1}.av-row .inp,.av-row select{width:100%;min-width:0}.av-row button{margin-top:6px;background:var(--acc);color:var(--on-acc,#161A23)}.av-row button:disabled{opacity:.5}
+.seg:has(>[data-once]){grid-template-columns:1fr 1fr}
 .av-row button::after{content:"Dodaj termin";font-size:1.0625rem;font-weight:600}
 .stars button{color:var(--c6)}
 .legal p{line-height:1.5}
